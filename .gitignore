@@ -1,0 +1,8 @@
+.vscode/
+testCases/
+*.class
+/bin/
+/build/
+/out/
+/target/
+example.txt
