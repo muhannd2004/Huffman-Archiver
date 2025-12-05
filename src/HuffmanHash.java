@@ -16,8 +16,7 @@ public class HuffmanHash {
         // n * numberOfLeafs
         this.bigBuffer = new byte[totalDataSize];
         
-        // Hash table size should be ~2x expected entries to reduce collisions
-        int tableSize = estimatedEntries * 2; 
+        int tableSize = (int) (estimatedEntries / 0.75); 
         this.keys = new int[tableSize];
         this.values = new long[tableSize];
         
@@ -38,9 +37,9 @@ public class HuffmanHash {
         index = (index + 1) % keys.length;
         }
 
-        // if (bufferPtr + length > bigBuffer.length) {
-        //     // handle resize...
-        // }
+        if (bufferPtr + length > bigBuffer.length) {
+            
+        }
 
         System.arraycopy(data, 0, bigBuffer, bufferPtr, length);
         
@@ -65,5 +64,21 @@ public class HuffmanHash {
             if (input[i] != bigBuffer[bufferOffset + i]) return false;
         }
         return true;
+    }
+
+    void resize(){
+        int size = bigBuffer.length;
+        int newSize;
+        if (size / 2 >  Integer.MAX_VALUE) {
+            newSize  = Integer.MAX_VALUE;
+        }else{
+            newSize = size*2;
+        }
+
+        int[] newBigBuffer = new int[newSize];
+
+        for (int i = 0; i < newBigBuffer.length; i++) {
+            
+        }
     }
 }

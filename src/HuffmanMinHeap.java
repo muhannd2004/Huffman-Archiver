@@ -1,10 +1,11 @@
 
-public class ByteArrayMinHeap {
+
+public class HuffmanMinHeap {
    
     HuffmanTree huffmanTree;
     int[] heap;
     int size = 0;
-    public ByteArrayMinHeap(HuffmanTree huffmanTree, int capcity) {
+    public HuffmanMinHeap(HuffmanTree huffmanTree, int capcity) {
         this.heap = new int[capcity];
         this.huffmanTree = huffmanTree;
     }

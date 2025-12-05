@@ -1,3 +1,5 @@
+import java.nio.ByteBuffer;
+
 public class HuffmanTree {
     
     Long[] freq;    // Common data for everyone
@@ -19,7 +21,6 @@ public class HuffmanTree {
         right = new int[nodeCapacity];
         isLeaf = new java.util.BitSet(nodeCapacity);
         
-        // Example: If average bytes is 10, size this to 10 * nodeleafCapacity
         leafDataBuffer = new byte[totalDataCapacity];
     }
 
@@ -32,20 +33,20 @@ public class HuffmanTree {
         return index;
     }
 
-    public int addLeafNode(Long v1, byte[] data) {
+    public int addLeafNode(Long v1, ByteBuffer data) {
         int index = nodePtr++;
         freq[index] = v1;
         
         // 1. Store the actual bytes in the Super Buffer
         int offset = bufferPtr;
-        int length = data.length;
+        int length = data.remaining();
         
         // Safety check (optional but recommended)
         if (bufferPtr + length > leafDataBuffer.length) {
             throw new RuntimeException("Buffer full!");
         }
         
-        System.arraycopy(data, 0, leafDataBuffer, bufferPtr, length);
+        data.get(leafDataBuffer, bufferPtr, length);
         bufferPtr += length;
 
         // 2. Reuse left/right to remember where we put the data
