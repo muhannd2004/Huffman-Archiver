@@ -2,7 +2,7 @@ import java.nio.ByteBuffer;
 
 public class HuffmanTree {
     
-    Long[] freq;    // Common data for everyone
+    int[] freq;    // Common data for everyone
     
     // The "Super Buffer" - One array to rule them all
     byte[] leafDataBuffer; 
@@ -16,7 +16,7 @@ public class HuffmanTree {
     java.util.BitSet isLeaf;
     int nodePtr = 0;
     public HuffmanTree(int nodeCapacity, int totalDataCapacity) {
-        freq = new Long[nodeCapacity];
+        freq = new int[nodeCapacity];
         left = new int[nodeCapacity];
         right = new int[nodeCapacity];
         isLeaf = new java.util.BitSet(nodeCapacity);
@@ -24,16 +24,16 @@ public class HuffmanTree {
         leafDataBuffer = new byte[totalDataCapacity];
     }
 
-    public int addInternalNode(Long v1, int leftChildIdx, int rightChildIdx) {
+    public int addInternalNode(int v1, int leftChildIdx, int rightChildIdx) {
         int index = nodePtr++;
         freq[index] = v1;
-        left[index] = leftChildIdx;   // Standard usage
-        right[index] = rightChildIdx; // Standard usage
+        left[index] = leftChildIdx;   
+        right[index] = rightChildIdx; 
         // isLeaf is false
         return index;
     }
 
-    public int addLeafNode(Long v1, ByteBuffer data) {
+    public int addLeafNode(int v1, ByteBuffer data) {
         int index = nodePtr++;
         freq[index] = v1;
         
@@ -50,8 +50,8 @@ public class HuffmanTree {
         bufferPtr += length;
 
         // 2. Reuse left/right to remember where we put the data
-        left[index] = offset;  // REUSE
-        right[index] = length; // REUSE
+        left[index] = offset; 
+        right[index] = length; 
         
         isLeaf.set(index);
         return index;
@@ -63,7 +63,6 @@ public class HuffmanTree {
         int offset = left[index];  // Decode offset
         int length = right[index]; // Decode length
         
-        // Reconstruct the array (Small allocation here, but only on demand)
         byte[] result = new byte[length];
         System.arraycopy(leafDataBuffer, offset, result, 0, length);
         return result;
